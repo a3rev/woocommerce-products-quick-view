@@ -30,8 +30,8 @@ function quick_view_ultimate_init() {
 
 global $wc_quick_view_ultimate;
 
-// Add language
-add_action('init', 'quick_view_ultimate_init');
+add_action( 'after_setup_theme', 'quick_view_ultimate_plugin_textdomain', 1 );
+add_action( 'init', 'quick_view_ultimate_init' );
 
 // Add custom style to dashboard
 add_action( 'admin_enqueue_scripts', array( $wc_quick_view_ultimate, 'a3_wp_admin' ) );
