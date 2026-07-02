@@ -146,7 +146,7 @@ class WCQV
 	?>
     	<script type="text/javascript">
 		if ( window.self !== window.top ) {
-			self.parent.location.href = '<?php echo get_permalink( wc_get_page_id( 'checkout' ) ); ?>';
+			self.parent.location.href = '<?php echo esc_url( get_permalink( wc_get_page_id( 'checkout' ) ) ); ?>';
 		}
 		</script>
     <?php
@@ -211,7 +211,7 @@ class WCQV
 			$class = $quick_view_ultimate_popup_tool.' quick_view_ultimate_under_button quick_view_ultimate_click';
 		}
 		
-		$quick_view_ultimate_button .= '<div style="clear:both;"></div><div class="quick_view_ultimate_container_under"><div class="quick_view_ultimate_content_under"><span class="'. esc_attr( $class ) .'" id="'.get_the_ID().'" data-link="'.get_permalink().'">'.$link_text.'</span></div></div><div style="clear:both;"></div>';
+		$quick_view_ultimate_button .= '<div style="clear:both;"></div><div class="quick_view_ultimate_container_under"><div class="quick_view_ultimate_content_under"><span class="'. esc_attr( $class ) .'" id="'.esc_attr( get_the_ID() ).'" data-link="'.esc_url( get_permalink() ).'">'.$link_text.'</span></div></div><div style="clear:both;"></div>';
 		
 		echo $quick_view_ultimate_button;
 	}
@@ -243,7 +243,7 @@ class WCQV
 		
 		$class = $quick_view_ultimate_popup_tool.' quick_view_ultimate_button quick_view_ultimate_click';
 		
-		$quick_view_ultimate_button .= '<div class="quick_view_ultimate_container" position="'.$quick_view_ultimate_on_hover_bt_alink.'"><div class="quick_view_ultimate_content"><span id="'.get_the_ID().'" data-link="'.get_permalink().'" class="'.$class.'">'.$quick_view_ultimate_on_hover_bt_text.'</span></div></div>';
+		$quick_view_ultimate_button .= '<div class="quick_view_ultimate_container" position="'.$quick_view_ultimate_on_hover_bt_alink.'"><div class="quick_view_ultimate_content"><span id="'.esc_attr( get_the_ID() ).'" data-link="'.esc_url( get_permalink() ).'" class="'.esc_attr( $class ).'">'.$quick_view_ultimate_on_hover_bt_text.'</span></div></div>';
 		echo $quick_view_ultimate_button;
 	}
 
@@ -276,6 +276,7 @@ class WCQV
 		
 		$quick_view_ultimate_colorbox_center_on_scroll = get_option('quick_view_ultimate_colorbox_center_on_scroll');
 		if ( $quick_view_ultimate_colorbox_center_on_scroll == '' ) $quick_view_ultimate_colorbox_center_on_scroll = 'false';
+		$quick_view_ultimate_colorbox_center_on_scroll = ( 'false' === $quick_view_ultimate_colorbox_center_on_scroll ) ? 'false' : 'true';
 		$quick_view_ultimate_colorbox_transition = get_option('quick_view_ultimate_colorbox_transition');
 		$quick_view_ultimate_colorbox_speed = get_option('quick_view_ultimate_colorbox_speed');
 		$quick_view_ultimate_colorbox_overlay_color = get_option('quick_view_ultimate_colorbox_overlay_color');
@@ -363,9 +364,9 @@ class WCQV
 					maxWidth  	: '100%',
 					maxHeight  	: '90%',
 					returnFocus : true,
-					transition  : '<?php echo $quick_view_ultimate_colorbox_transition;?>',
-					speed		: <?php echo $quick_view_ultimate_colorbox_speed;?>,
-					fixed		: <?php echo $quick_view_ultimate_colorbox_center_on_scroll;?>
+					transition  : '<?php echo esc_js( $quick_view_ultimate_colorbox_transition );?>',
+					speed		: <?php echo (int) $quick_view_ultimate_colorbox_speed;?>,
+					fixed		: <?php echo esc_js( $quick_view_ultimate_colorbox_center_on_scroll );?>
 				});
 				return false;
 			});

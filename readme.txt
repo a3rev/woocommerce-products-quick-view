@@ -3,7 +3,7 @@ Contributors: a3rev, nguyencongtuan
 Tags: WooCommerce, WooCommerce Quick View, Quick View, WooCommerce Products Quick View.
 Requires at least: 6.0
 Tested up to: 7.0
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -117,6 +117,13 @@ On any WordPress install that has the WooCommerce plugin installed and activated
 
 
 == Changelog ==
+
+= 2.5.1 - 2026/07/02 =
+* Security - Add capability check to the shared admin AJAX event handler
+* Security - Validate the requested product before rendering it in the Quick View popup
+* Security - Escape reflected request values and stored settings in the Quick View output
+* Security - Remove the SSL-verification bypass on outbound Google API requests
+* Fix - Fixed the cart page URL not being output in the grouped-product Quick View script
 
 = 2.5.0 - 2026/03/31 =
 * This maintenance release has bug fixes and compatibility with WordPress 7.0, WooCommerce 10.6
@@ -641,6 +648,9 @@ On any WordPress install that has the WooCommerce plugin installed and activated
 
 
 == Upgrade Notice ==
+
+= 2.5.1 =
+This release includes security hardening for the Quick View AJAX endpoints and admin settings.
 
 = 2.5.0 =
 This maintenance release has bug fixes and compatibility with WordPress 7.0, WooCommerce 10.6

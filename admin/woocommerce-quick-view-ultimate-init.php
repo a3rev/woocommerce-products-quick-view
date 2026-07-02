@@ -101,7 +101,9 @@ function wc_quick_view_lite_upgrade_plugin () {
 		$GLOBALS[ WC_QUICK_VIEW_ULTIMATE_PREFIX . 'less' ]->plugin_build_sass();
 	}
 
-	update_option( 'wc_quick_view_ultimate_version', '2.4.0' );
-	update_option( 'wc_quick_view_lite_version', WC_QUICK_VIEW_ULTIMATE_VERSION );
+	if ( version_compare( get_option( 'wc_quick_view_lite_version' ), WC_QUICK_VIEW_ULTIMATE_VERSION ) === -1 ) {
+		update_option( 'wc_quick_view_ultimate_version', WC_QUICK_VIEW_ULTIMATE_VERSION );
+		update_option( 'wc_quick_view_lite_version', WC_QUICK_VIEW_ULTIMATE_VERSION );
+	}
 
 }
