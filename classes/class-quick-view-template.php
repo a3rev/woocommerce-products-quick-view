@@ -49,10 +49,10 @@ class Custom_Template
 	public static function prettyphoto_init_custom_template( $product_id, $orderby = 'menu_order', $is_shop = 'no', $is_category = 'no' ) {
 
 		$output_html = '<div class="quick_view_popup_container"
-			data-product_id="'.$product_id.'"
-			data-orderby="'.$orderby.'"
-			data-is_shop="'.$is_shop.'"
-			data-is_category="'.$is_category.'"
+			data-product_id="'.absint( $product_id ).'"
+			data-orderby="'.esc_attr( $orderby ).'"
+			data-is_shop="'.esc_attr( $is_shop ).'"
+			data-is_category="'.esc_attr( $is_category ).'"
 			></div>';
 
 		return $output_html;
@@ -86,10 +86,14 @@ class Custom_Template
 	public static function custom_template_popup( $product_id, $orderby = 'menu_order', $is_shop = 'no', $is_category = 'no', $next_previous_loaded = 'no' ) {
 		global $wc_quick_view_ultimate;
 		global $quick_view_template_global_settings;
-		
 
 		$my_product = wc_get_product( $product_id );
 		$my_post = get_post( $product_id );
+
+		if ( ! $my_product || ! $my_post || 'publish' !== $my_post->post_status || ! $my_product->is_visible() ) {
+			return '';
+		}
+
 		$product_name = get_the_title( $product_id );
 		$product_url = get_permalink( $product_id );
 		$product_description = apply_filters( 'the_content', $my_post->post_excerpt );
@@ -192,7 +196,7 @@ class Custom_Template
                 <div class="quick_view_product_meta_container">
                 	<?php if ( wc_product_sku_enabled() && ( $my_product->get_sku() || $my_product->is_type( 'variable' ) ) ) : ?>
 
-                        <div class="quick_view_product_meta quick_view_product_sku"><span class="quick_view_product_meta_name"><?php _e( 'SKU:', 'woocommerce-products-quick-view' ); ?></span> <span class="quick_view_product_meta_value"><?php echo ( $sku = $my_product->get_sku() ) ? $sku : __( 'N/A', 'woocommerce-products-quick-view' ); ?></span>.</div>
+                        <div class="quick_view_product_meta quick_view_product_sku"><span class="quick_view_product_meta_name"><?php _e( 'SKU:', 'woocommerce-products-quick-view' ); ?></span> <span class="quick_view_product_meta_value"><?php echo ( $sku = $my_product->get_sku() ) ? esc_html( $sku ) : __( 'N/A', 'woocommerce-products-quick-view' ); ?></span>.</div>
                 
                     <?php endif; ?>
 
@@ -411,8 +415,8 @@ class Custom_Template
             <table cellspacing="0" class="group_table">
                 <tbody>
                     <?php
-                        foreach ( $grouped_products as $product_id ) :
-							$product = wc_get_product( $product_id );
+                        foreach ( $grouped_products as $child_id ) :
+							$product = wc_get_product( $child_id );
 
 							if ( ! is_object( $product ) ) {
 								continue;
@@ -427,17 +431,17 @@ class Custom_Template
                                 <td>
                                         <?php
                                             $quantites_required = true;
-                                            woocommerce_quantity_input( array( 'input_name' => 'quantity[' . $product_id . ']', 'input_value' => '0' ), $product );
+                                            woocommerce_quantity_input( array( 'input_name' => 'quantity[' . $child_id . ']', 'input_value' => '0' ), $product );
                                         ?>
                                 </td>
                                 <?php else : ?>
                                 <?php $quantites_required = true; ?>
-                                <input type="hidden" size="4" class="input-text qty text" title="Qty" value="1" name="quantity[<?php echo $product_id; ?>]" step="1">
+                                <input type="hidden" size="4" class="input-text qty text" title="Qty" value="1" name="quantity[<?php echo esc_attr( $child_id ); ?>]" step="1">
                                 <?php endif; ?>
-        
+
                                 <td class="label">
-                                    <label for="product-<?php echo esc_attr( $product_id ); ?>">
-                                        <?php echo $product->is_visible() ? '<a href="' . get_permalink( $product_id ) . '">' . get_the_title( $product_id ) . '</a>' : get_the_title( $product_id ); ?>
+                                    <label for="product-<?php echo esc_attr( $child_id ); ?>">
+                                        <?php echo $product->is_visible() ? '<a href="' . esc_url( get_permalink( $child_id ) ) . '">' . esc_html( get_the_title( $child_id ) ) . '</a>' : esc_html( get_the_title( $child_id ) ); ?>
                                     </label>
                                 </td>
                 
@@ -473,7 +477,7 @@ class Custom_Template
     	<script>
 		jQuery(document).ready(function($) {
 			
-			var cart_page_url = '<?php str_replace( array( 'https:', 'http:' ), '' , get_permalink( wc_get_page_id( 'cart' ) ) ) ; ?>';
+			var cart_page_url = '<?php echo str_replace( array( 'https:', 'http:' ), '' , get_permalink( wc_get_page_id( 'cart' ) ) ) ; ?>';
 			$('.single_add_to_cart_button').on('click', function(){
 				
 				var addtocart_object =$(this);
