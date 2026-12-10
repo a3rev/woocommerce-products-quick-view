@@ -4,13 +4,13 @@ Plugin Name: Products Quick View for WooCommerce
 Description: This plugin adds the ultimate Quick View feature to your Shop page, Product category and Product tags listings. Opens the full pages content - add to cart and even view cart without leaving the page.
 Version: 2.5.2
 Requires at least: 6.0
-Tested up to: 7.0
+Tested up to: 7.2
 Author: a3rev Software
 Author URI: https://a3rev.com/
 Text Domain: woocommerce-products-quick-view
 Domain Path: /languages
 WC requires at least: 6.0.0
-WC tested up to: 10.6.0
+WC tested up to: 11.3
 License: This software is under commercial license and copyright to A3 Revolution Software Development team
 
 	WooCommerce Quick View. Plugin for the WooCommerce.
