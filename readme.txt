@@ -3,7 +3,7 @@ Contributors: a3rev, nguyencongtuan
 Tags: WooCommerce, WooCommerce Quick View, Quick View, WooCommerce Products Quick View.
 Requires at least: 6.0
 Tested up to: 7.0
-Stable tag: 2.5.1
+Stable tag: 2.5.2
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -117,6 +117,9 @@ On any WordPress install that has the WooCommerce plugin installed and activated
 
 
 == Changelog ==
+
+= 2.5.2 - 2026/12/10 =
+* Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
 
 = 2.5.1 - 2026/07/02 =
 * Security - Add capability check to the shared admin AJAX event handler
@@ -648,6 +651,9 @@ On any WordPress install that has the WooCommerce plugin installed and activated
 
 
 == Upgrade Notice ==
+
+= 2.5.2 =
+This maintenance release fixes the position of the a3 menu icon in the admin sidebar on WordPress 7.2.
 
 = 2.5.1 =
 This release includes security hardening for the Quick View AJAX endpoints and admin settings.
