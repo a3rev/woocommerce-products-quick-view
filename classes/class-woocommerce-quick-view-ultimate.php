@@ -496,7 +496,7 @@ class WCQV
 	}
 	
 	public function admin_sidebar_menu_css() {
-		wp_enqueue_style( 'a3rev-wc-qv-admin-sidebar-menu-style', WC_QUICK_VIEW_ULTIMATE_CSS_URL . '/admin_sidebar_menu.css' );
+		wp_enqueue_style( 'a3rev-wc-qv-admin-sidebar-menu-style', WC_QUICK_VIEW_ULTIMATE_CSS_URL . '/admin_sidebar_menu.css', array(), WC_QUICK_VIEW_ULTIMATE_VERSION );
 	}
 	
 	public function plugin_extra_links($links, $plugin_name) {
