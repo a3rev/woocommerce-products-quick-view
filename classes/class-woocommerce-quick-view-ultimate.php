@@ -86,7 +86,7 @@ class WCQV
 		$quick_view_ultimate_popup_tool = get_option('quick_view_ultimate_popup_tool');
 		if ( 'colorbox' == $quick_view_ultimate_popup_tool ) {
 			wp_enqueue_style( 'a3_colorbox_style', WC_QUICK_VIEW_ULTIMATE_JS_URL . '/colorbox/colorbox.css' );
-			wp_enqueue_script( 'colorbox_script', WC_QUICK_VIEW_ULTIMATE_JS_URL . '/colorbox/jquery.colorbox'.$suffix.'.js', array('jquery'), false, false );
+			wp_enqueue_script( 'colorbox_script', WC_QUICK_VIEW_ULTIMATE_JS_URL . '/colorbox/jquery.colorbox'.$suffix.'.js', array('jquery'), WC_QUICK_VIEW_ULTIMATE_VERSION, false );
 		} else {
 			$wc_assets_path = str_replace( array( 'http:', 'https:' ), '', \WC()->plugin_url() ) . '/assets/';
 
@@ -197,7 +197,16 @@ class WCQV
 
 	}
 
+	// No button for a product that is set to hidden
+	public function is_hidden_product() {
+		$product = wc_get_product( get_the_ID() );
+
+		return $product && 'hidden' === $product->get_catalog_visibility();
+	}
+
 	public function quick_view_ultimate_under_image() {
+		if ( $this->is_hidden_product() ) return;
+
 		$quick_view_ultimate_popup_tool = get_option( 'quick_view_ultimate_popup_tool' );
 		$quick_view_ultimate_under_image_bt_type = get_option( 'quick_view_ultimate_under_image_bt_type' );
 		$quick_view_ultimate_under_image_link_text = esc_attr( stripslashes( get_option( 'quick_view_ultimate_under_image_link_text' ) ) );
@@ -235,6 +244,8 @@ class WCQV
 	}
 
 	public function quick_view_ultimate_hover() {
+		if ( $this->is_hidden_product() ) return;
+
 		$quick_view_ultimate_on_hover_bt_alink = esc_attr( stripslashes( get_option('quick_view_ultimate_on_hover_bt_alink') ) );
 		$quick_view_ultimate_popup_tool = get_option( 'quick_view_ultimate_popup_tool' );
 		$quick_view_ultimate_on_hover_bt_text = esc_attr( stripslashes( get_option( 'quick_view_ultimate_on_hover_bt_text' ) ) );
@@ -334,10 +345,12 @@ class WCQV
 			});
 			jQuery(document).on("click", ".quick_view_ultimate_click.colorbox", function(){
 				
-				var product_id = jQuery(this).attr('id');
+				var product_id = parseInt( jQuery(this).attr('id'), 10 ) || 0;
 				var product_url = jQuery(this).attr('data-link');
+				if ( ! product_id ) return false;
 
 				<?php if ( $quick_view_ultimate_popup_content == 'full_page' ) { ?>
+				if ( ! /^(https?:)?\//i.test( product_url ) ) return false;
 				var url = product_url;
 				<?php } else { ?>
 				var url = wc_qv_get_custom_template( product_id );
@@ -379,7 +392,7 @@ class WCQV
 				}
 			});
 
-			jQuery(".init_prettyphoto").prettyPhoto({
+			jQuery().prettyPhoto({
 				animation_speed: <?php echo ( int ) $quick_view_ultimate_prettyphoto_speed; ?>,
 				social_tools: false,
 				theme: 'pp_woocommerce',
@@ -418,11 +431,13 @@ class WCQV
 			});
 			jQuery(document).on("click", ".quick_view_ultimate_click.prettyphoto", function(){
 
-				var product_id = jQuery(this).attr('id');
+				var product_id = parseInt( jQuery(this).attr('id'), 10 ) || 0;
 				var product_url = jQuery(this).attr('data-link');
+				if ( ! product_id ) return false;
 
 				<?php if ( $quick_view_ultimate_popup_content == 'full_page' ) { ?>
-				var url = product_url + '?iframe=true';
+				if ( ! /^(https?:)?\//i.test( product_url ) ) return false;
+				var url = product_url.replace( /"/g, '%22' ).replace( /</g, '%3C' ).replace( />/g, '%3E' ).replace( /\$/g, '%24' ) + '?iframe=true';
 				var popup_tall = 800;
 				<?php } else { ?>
 				var url = wc_qv_get_custom_template( product_id, '&ajax=true' );
@@ -445,8 +460,8 @@ class WCQV
 		});	
 		</script>
         <style type="text/css">
-		#cboxOverlay{ <?php echo $GLOBALS[WC_QUICK_VIEW_ULTIMATE_PREFIX.'admin_interface']->generate_background_color_css( $quick_view_ultimate_colorbox_overlay_color ); ?> }
-		body .pp_overlay { <?php echo $GLOBALS[WC_QUICK_VIEW_ULTIMATE_PREFIX.'admin_interface']->generate_background_color_css( $quick_view_ultimate_prettyphoto_overlay_color ); ?> }
+		#cboxOverlay{ <?php echo wp_strip_all_tags( $GLOBALS[WC_QUICK_VIEW_ULTIMATE_PREFIX.'admin_interface']->generate_background_color_css( $quick_view_ultimate_colorbox_overlay_color ) ); ?> }
+		body .pp_overlay { <?php echo wp_strip_all_tags( $GLOBALS[WC_QUICK_VIEW_ULTIMATE_PREFIX.'admin_interface']->generate_background_color_css( $quick_view_ultimate_prettyphoto_overlay_color ) ); ?> }
         </style>
 		<?php
 

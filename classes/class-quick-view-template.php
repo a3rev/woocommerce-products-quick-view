@@ -58,6 +58,21 @@ class Custom_Template
 		return $output_html;
 	}
 	
+	// A hidden product is never opened, a product for search results only is checked as on the search page
+	public static function is_product_visible( $product ) {
+		global $wp_query;
+
+		$visibility = $product->get_catalog_visibility();
+		if ( 'hidden' === $visibility ) return false;
+
+		$is_search = $wp_query->is_search;
+		$wp_query->is_search = 'search' === $visibility;
+		$is_visible = $product->is_visible();
+		$wp_query->is_search = $is_search;
+
+		return $is_visible;
+	}
+
 	public static function custom_template_display( $product_id, $orderby = 'menu_order', $is_shop = 'no', $is_category = 'no' ) {
 		$quick_view_ultimate_popup_tool = get_option('quick_view_ultimate_popup_tool');
 		
@@ -90,8 +105,19 @@ class Custom_Template
 		$my_product = wc_get_product( $product_id );
 		$my_post = get_post( $product_id );
 
-		if ( ! $my_product || ! $my_post || 'publish' !== $my_post->post_status || ! $my_product->is_visible() ) {
+		if ( ! $my_product || ! $my_post ) {
 			return '';
+		}
+
+		// Check the product, and the parent product if it is a variation
+		foreach ( array_filter( array( $my_product, wc_get_product( $my_product->get_parent_id() ) ) ) as $check_product ) {
+			$check_id = $check_product->get_id();
+			if ( ! self::is_product_visible( $check_product ) || ( 'publish' !== get_post_status( $check_id ) && ! current_user_can( 'read_post', $check_id ) ) ) {
+				return '';
+			}
+			if ( post_password_required( $check_id ) ) {
+				return get_the_password_form( $check_id );
+			}
 		}
 
 		$product_name = get_the_title( $product_id );
@@ -224,7 +250,7 @@ class Custom_Template
 					switch( $my_product->get_type() ) {
 						case 'variable' :
 						case 'variable-subscription':
-							self::variable_add_to_cart( $my_product );
+							self::variable_add_to_cart( $my_product, $show_price );
 						break;
 						
 						case 'external' :
@@ -304,7 +330,7 @@ class Custom_Template
 		}
 	}
 	
-	public static function variable_add_to_cart( $product ) {
+	public static function variable_add_to_cart( $product, $show_price = true ) {
 		global $quick_view_template_global_settings;
 				
 		$add_to_cart_bt_class = 'quick_view_add_to_cart_button';
@@ -315,6 +341,11 @@ class Custom_Template
 		}
 
 		$available_variations = $product->get_available_variations();
+		if ( ! $show_price ) {
+			foreach ( $available_variations as $key => $variation ) {
+				$available_variations[ $key ] = array_merge( $variation, array( 'price_html' => '', 'display_price' => '', 'display_regular_price' => '' ) );
+			}
+		}
 		$attributes = $product->get_variation_attributes();
 		$attribute_keys = array_keys( $attributes );
 	?>
@@ -418,7 +449,7 @@ class Custom_Template
                         foreach ( $grouped_products as $child_id ) :
 							$product = wc_get_product( $child_id );
 
-							if ( ! is_object( $product ) ) {
+							if ( ! wc_products_array_filter_visible_grouped( $product ) || post_password_required( $child_id ) ) {
 								continue;
 							}
                             ?>
@@ -513,7 +544,7 @@ class Custom_Template
 		$product_url = $product->get_product_url();
 		$button_text = $product->single_add_to_cart_text();
 	?>
-    	<div class="quick_view_product_addtocart_button_container"><a href="<?php echo esc_url( $product_url ); ?>" rel="nofollow" class="single_add_to_cart_button button alt <?php echo esc_attr( $add_to_cart_bt_class ); ?>"><?php echo $button_text; ?></a></div>
+    	<div class="quick_view_product_addtocart_button_container"><a href="<?php echo esc_url( $product_url ); ?>" rel="nofollow" class="single_add_to_cart_button button alt <?php echo esc_attr( $add_to_cart_bt_class ); ?>"><?php echo esc_html( $button_text ); ?></a></div>
     <?php
 	}
 }
