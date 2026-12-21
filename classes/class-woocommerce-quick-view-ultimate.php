@@ -408,7 +408,7 @@ class WCQV
 					jQuery('.quick_view_popup_loading').hide();
 					jQuery('.pp_loaderIcon').hide();
 					<?php } else { ?>
-					var popup_container = jQuery('.quick_view_popup_container');
+					var popup_container = jQuery('.quick_view_popup_container').last();
 					var product_id = popup_container.data('product_id');
 					var orderby = popup_container.data('orderby');
 					var is_shop = popup_container.data('is_shop');

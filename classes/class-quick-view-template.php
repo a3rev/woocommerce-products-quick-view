@@ -410,7 +410,7 @@ class Custom_Template
 				$(this).removeClass('added');
 				$(this).addClass('loading');
 				
-				var all_data = $('.quick_view_variations_form').serialize();
+				var all_data = $(this).closest('form').serialize();
 				
 				$.get( cart_page_url, all_data, function(response) {
 					addtocart_object.addClass('added');
@@ -419,12 +419,12 @@ class Custom_Template
 						$('.widget_shopping_cart_content').html(rsHTML);
 							
 					});
-				});
+				}, 'html');
 				return false;
 			});
 		});
 		</script>
-        <script src="<?php echo WC_QUICK_VIEW_ULTIMATE_JS_URL . '/add-to-cart-variation.js'; ?>"></script>
+        <script src="<?php echo WC_QUICK_VIEW_ULTIMATE_JS_URL . '/add-to-cart-variation.js?ver=' . WC_QUICK_VIEW_ULTIMATE_VERSION; ?>"></script>
     <?php
 	}
 	
@@ -509,14 +509,14 @@ class Custom_Template
 		jQuery(document).ready(function($) {
 			
 			var cart_page_url = '<?php echo str_replace( array( 'https:', 'http:' ), '' , get_permalink( wc_get_page_id( 'cart' ) ) ) ; ?>';
-			$('.single_add_to_cart_button').on('click', function(){
+			$('.quick_view_grouped_form .single_add_to_cart_button').on('click', function(){
 				
 				var addtocart_object =$(this);
 				
 				$(this).removeClass('added');
 				$(this).addClass('loading');
 				
-				var all_data = $('.quick_view_grouped_form').serialize();
+				var all_data = $(this).closest('form').serialize();
 				
 				$.get( cart_page_url, all_data, function(response) {
 					addtocart_object.addClass('added');
@@ -525,7 +525,7 @@ class Custom_Template
 						$('.widget_shopping_cart_content').html(rsHTML);
 							
 					});
-				});
+				}, 'html');
 				return false;
 			});
 		});

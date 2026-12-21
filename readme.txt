@@ -122,6 +122,7 @@ On any WordPress install that has the WooCommerce plugin installed and activated
 * This maintenance release has security hardening - please run this update now.
 * Security - Tightened input and permission checks on the Quick View button, the popup and the settings page
 * Security - Escape button text and style settings where they are printed
+* Security - Hardened the variation and add to cart scripts of the popup
 * Tweak - The Quick View popup of a password protected product now shows the password form
 * Tweak - Products with the catalog visibility Hidden no longer show a Quick View button
 * Fix - Quick View now opens for products with the catalog visibility Search results only
