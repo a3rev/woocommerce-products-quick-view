@@ -118,7 +118,7 @@ On any WordPress install that has the WooCommerce plugin installed and activated
 
 == Changelog ==
 
-= 2.5.3 - 2026/12/21 =
+= 2.5.3 - 2026/12/23 =
 * This maintenance release has security hardening - please run this update now.
 * Security - Tightened input and permission checks on the Quick View button, the popup and the settings page
 * Security - Escape button text and style settings where they are printed
