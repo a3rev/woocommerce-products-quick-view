@@ -3,7 +3,7 @@ Contributors: a3rev, nguyencongtuan
 Tags: WooCommerce, WooCommerce Quick View, Quick View, WooCommerce Products Quick View.
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 2.5.2
+Stable tag: 2.5.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -118,6 +118,17 @@ On any WordPress install that has the WooCommerce plugin installed and activated
 
 == Changelog ==
 
+= 2.5.3 - 2026/12/23 =
+* This maintenance release has security hardening plus compatibility with WordPress 7.2 and WooCommerce 11.4 - please run this update now.
+* Security - Tightened input and permission checks on the Quick View button, the popup and the settings page
+* Security - Escape button text and style settings where they are printed
+* Security - Hardened the variation and add to cart scripts of the popup
+* Tweak - The Quick View popup of a password protected product now shows the password form
+* Tweak - Products with the catalog visibility Hidden no longer show a Quick View button
+* Fix - Quick View now opens for products with the catalog visibility Search results only
+* Tweak - Tested for compatibility with WordPress 7.2
+* Tweak - Tested for compatibility with WooCommerce 11.4
+
 = 2.5.2 - 2026/12/10 =
 * Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
 * Tweak - The admin menu stylesheet now loads with the plugin version, so browsers fetch the updated file after each update
@@ -161,6 +172,9 @@ On any WordPress install that has the WooCommerce plugin installed and activated
 The full changelog, back to 1.0.0, is in [changelog.txt](https://plugins.svn.wordpress.org/woocommerce-products-quick-view/trunk/changelog.txt).
 
 == Upgrade Notice ==
+
+= 2.5.3 =
+This maintenance release has security hardening for the Quick View popup and the settings page - please run this update now.
 
 = 2.5.2 =
 This maintenance release fixes the position of the a3 menu icon in the admin sidebar on WordPress 7.2, and has compatibility with WordPress 7.2 and WooCommerce 11.3.

@@ -42,6 +42,7 @@ class Style
 		if( !$do_this ) return;
 		?>
 		<style type="text/css">
+		<?php ob_start(); ?>
         .quick_view_ultimate_container{text-align:<?php echo $quick_view_ultimate_on_hover_bt_alink;?>;clear:both;display:block;width:100%;}
 		.quick_view_ultimate_container span{
 			<?php echo $GLOBALS[WC_QUICK_VIEW_ULTIMATE_PREFIX.'fonts_face']->generate_font_css( $quick_view_ultimate_on_hover_bt_font ); ?>
@@ -71,6 +72,7 @@ class Style
 			?>
 			filter:alpha(opacity=<?php echo $quick_view_ultimate_on_hover_bt_transparent;?>);
 		}
+		<?php echo wp_strip_all_tags( ob_get_clean() ); ?>
         </style>
 		<?php
 		
@@ -103,6 +105,7 @@ class Style
 		if( !$do_this ) return;
 		?>
 		<style type="text/css">
+		<?php ob_start(); ?>
         .quick_view_ultimate_content_under{text-align:<?php echo $quick_view_ultimate_under_image_bt_alink;?>;clear:both;display:block;width:100%;padding:<?php echo $quick_view_ultimate_under_image_bt_margin;?>px 0px;}
 		.quick_view_ultimate_content_under .quick_view_ultimate_under_link{
 			<?php echo $GLOBALS[WC_QUICK_VIEW_ULTIMATE_PREFIX.'fonts_face']->generate_font_css( $quick_view_ultimate_under_image_link_font ); ?>
@@ -123,6 +126,7 @@ class Style
 			background: -moz-linear-gradient(center top, <?php echo $quick_view_ultimate_under_image_bt_bg_from;?> 0%, <?php echo $quick_view_ultimate_under_image_bt_bg_to;?> 100%) !important;
 			background: -moz-gradient(center top, <?php echo $quick_view_ultimate_under_image_bt_bg_from;?> 0%, <?php echo $quick_view_ultimate_under_image_bt_bg_to;?> 100%) !important;
 		}
+		<?php echo wp_strip_all_tags( ob_get_clean() ); ?>
         </style>
 		<?php
 		

@@ -3,6 +3,7 @@
 // Container Style
 global $quick_view_template_global_settings;
 extract($quick_view_template_global_settings);
+ob_start();
 ?>
 @charset "UTF-8";
 /* CSS Document */
@@ -467,4 +468,5 @@ extract($quick_view_template_global_settings);
 		-khtml-opacity: 1;
 	}
 }
+<?php echo wp_strip_all_tags( ob_get_clean() ); ?>
 </style>

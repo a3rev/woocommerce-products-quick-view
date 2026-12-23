@@ -108,7 +108,7 @@ jQuery(document).ready(function($) {
     
 	// Reset buttons
 	$('.quick_view_reset_variations').on( 'click', function(){
-		$('.quick_view_table_variations select').val('').trigger('change');
+		$(this).closest('form').find('.quick_view_table_variations select').val('').trigger('change');
         $(this).css('visibility','hidden');
 		return false;
 	});
@@ -144,10 +144,10 @@ jQuery(document).ready(function($) {
     }
 
     //disable option fields that are unavaiable for current set of attributes
-    function update_variation_values(variations) {
+    function update_variation_values(variations, $form) {
 
         // Loop through selects and disable/enable options based on selections
-        $('.quick_view_table_variations select').each(function( index, el ){
+        $form.find('.quick_view_table_variations select').each(function( index, el ){
 
             var current_attr_name, current_attr_select = $( el ),
                     show_option_none                       = $( el ).data( 'show_option_none' ),
@@ -226,18 +226,18 @@ jQuery(document).ready(function($) {
     }
 
     //show single variation details (price, stock, image)
-    function show_variation(variation) {
+    function show_variation(variation, $form) {
 
-        $('.quick_view_variations_form').qv_wc_variations_image_update( variation );
+        $form.qv_wc_variations_image_update( variation );
 
-		$('.quick_view_variations_button').show();
+		$form.find('.quick_view_variations_button').show();
 
         if ( ! variation.is_purchasable || ! variation.is_in_stock || ! variation.variation_is_visible ) {
-            $('.quick_view_single_variation').html( 'Sorry, this product is unavailable. Please choose a different combination' );
-            $('.quick_view_single_variation_wrap').find('.quick_view_add_to_cart_button').addClass('disabled');
+            $form.find('.quick_view_single_variation').html( 'Sorry, this product is unavailable. Please choose a different combination' );
+            $form.find('.quick_view_single_variation_wrap').find('.quick_view_add_to_cart_button').addClass('disabled');
         } else {
-            $('.quick_view_single_variation').html( variation.price_html + variation.availability_html );
-            $('.quick_view_single_variation_wrap').find('.quick_view_add_to_cart_button').removeClass('disabled');
+            $form.find('.quick_view_single_variation').html( variation.price_html + variation.availability_html );
+            $form.find('.quick_view_single_variation_wrap').find('.quick_view_add_to_cart_button').removeClass('disabled');
         }
 
         if (variation.sku) {
@@ -246,36 +246,36 @@ jQuery(document).ready(function($) {
         	 $('.product_meta').find('.sku').text('');
         }
 
-        $('.quick_view_single_variation_wrap').find('.quantity').show();
+        $form.find('.quick_view_single_variation_wrap').find('.quantity').show();
 
         if (variation.min_qty) {
-        	$('.quick_view_single_variation_wrap').find('input[name=quantity]').attr('data-min', variation.min_qty).val(variation.min_qty);
+        	$form.find('.quick_view_single_variation_wrap').find('input[name=quantity]').attr('data-min', variation.min_qty).val(variation.min_qty);
         } else {
-        	$('.quick_view_single_variation_wrap').find('input[name=quantity]').removeAttr('data-min');
+        	$form.find('.quick_view_single_variation_wrap').find('input[name=quantity]').removeAttr('data-min');
         }
 
         if ( variation.max_qty ) {
-        	$('.quick_view_single_variation_wrap').find('input[name=quantity]').attr('data-max', variation.max_qty);
+        	$form.find('.quick_view_single_variation_wrap').find('input[name=quantity]').attr('data-max', variation.max_qty);
         } else {
-        	$('.quick_view_single_variation_wrap').find('input[name=quantity]').removeAttr('data-max');
+        	$form.find('.quick_view_single_variation_wrap').find('input[name=quantity]').removeAttr('data-max');
         }
 
         if ( variation.is_sold_individually == 'yes' ) {
-        	$('.quick_view_single_variation_wrap').find('input[name=quantity]').val('1');
-        	$('.quick_view_single_variation_wrap').find('.quantity').hide();
+        	$form.find('.quick_view_single_variation_wrap').find('input[name=quantity]').val('1');
+        	$form.find('.quick_view_single_variation_wrap').find('.quantity').hide();
         }
 
-        $('.quick_view_single_variation_wrap').slideDown('200').trigger('variationWrapShown').trigger('show_variation'); // deprecated variationWrapShown
+        $form.find('.quick_view_single_variation_wrap').slideDown('200').trigger('variationWrapShown').trigger('show_variation'); // deprecated variationWrapShown
     }
 
 	//when one of attributes is changed - check everything to show only valid options
-    function check_variations( exclude, focus ) {
+    function check_variations( exclude, focus, $form ) {
 		var all_set = true;
 		var any_set = false;
 		var showing_variation = false;
 		var current_settings = {};
 
-		$('.quick_view_table_variations select').each(function(){
+		$form.find('.quick_view_table_variations select').each(function(){
 
 			if ( exclude && $(this).attr('name') == exclude ) {
 				all_set = false;
@@ -297,40 +297,42 @@ jQuery(document).ready(function($) {
 
 		});
 
-        var product_variations = $( '.quick_view_variations_form' ).data( 'product_variations' );
+        var product_variations = $form.data( 'product_variations' );
 
         var matching_variations = find_matching_variations( product_variations, current_settings);
 
         if (all_set) {
         	var variation = matching_variations.pop();
         	if (variation) {
-            	$('form input[name=variation_id]').val(variation.variation_id).trigger('change');
-            	show_variation(variation);
+            	$form.find('input[name=variation_id]').val(variation.variation_id).trigger('change');
+            	show_variation(variation, $form);
             } else {
             	// Nothing found - reset fields
-            	$('.quick_view_table_variations select').val('');
-            	if ( ! focus ) $('.quick_view_variations_form').qv_wc_variations_image_update( false );
+            	$form.find('.quick_view_table_variations select').val('');
+            	if ( ! focus ) $form.qv_wc_variations_image_update( false );
             }
         } else {
-            update_variation_values(matching_variations);
-            if ( ! focus ) $('.quick_view_variations_form').qv_wc_variations_image_update( false );
+            update_variation_values(matching_variations, $form);
+            if ( ! focus ) $form.qv_wc_variations_image_update( false );
         }
 
         if (any_set) {
-        	if ($('.reset_variations').css('visibility') == 'hidden') {
-                $('.reset_variations').css('visibility','visible').hide().fadeIn();
+        	if ($form.find('.reset_variations').css('visibility') == 'hidden') {
+                $form.find('.reset_variations').css('visibility','visible').hide().fadeIn();
             }
         } else {
-			$('.reset_variations').css('visibility','hidden');
+			$form.find('.reset_variations').css('visibility','hidden');
 		}
     }
 
 	$('.quick_view_table_variations select').on( 'change', function(){
 
-		$('form input[name=variation_id]').val('').trigger('change');
-        $('.quick_view_single_variation_wrap').hide();
-        $('.quick_view_single_variation').text('');
-		check_variations( '', false );
+		var $form = $(this).closest('form');
+
+		$form.find('input[name=variation_id]').val('').trigger('change');
+        $form.find('.quick_view_single_variation_wrap').hide();
+        $form.find('.quick_view_single_variation').text('');
+		check_variations( '', false, $form );
 		$(this).trigger('blur');
 		if( $().uniform && typeof $.uniform.update === "function" ) {
 			$.uniform.update();
@@ -338,7 +340,7 @@ jQuery(document).ready(function($) {
 
 	}).on( 'focusin touchstart', function() {
 
-		check_variations( $(this).attr('name'), true );
+		check_variations( $(this).attr('name'), true, $(this).closest('form') );
 
 	});
 
