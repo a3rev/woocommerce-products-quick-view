@@ -10,7 +10,7 @@ Author URI: https://a3rev.com/
 Text Domain: woocommerce-products-quick-view
 Domain Path: /languages
 WC requires at least: 6.0.0
-WC tested up to: 11.3
+WC tested up to: 11.4
 License: This software is under commercial license and copyright to A3 Revolution Software Development team
 
 	WooCommerce Quick View. Plugin for the WooCommerce.

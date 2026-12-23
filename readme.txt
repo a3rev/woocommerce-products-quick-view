@@ -119,13 +119,15 @@ On any WordPress install that has the WooCommerce plugin installed and activated
 == Changelog ==
 
 = 2.5.3 - 2026/12/23 =
-* This maintenance release has security hardening - please run this update now.
+* This maintenance release has security hardening plus compatibility with WordPress 7.2 and WooCommerce 11.4 - please run this update now.
 * Security - Tightened input and permission checks on the Quick View button, the popup and the settings page
 * Security - Escape button text and style settings where they are printed
 * Security - Hardened the variation and add to cart scripts of the popup
 * Tweak - The Quick View popup of a password protected product now shows the password form
 * Tweak - Products with the catalog visibility Hidden no longer show a Quick View button
 * Fix - Quick View now opens for products with the catalog visibility Search results only
+* Tweak - Tested for compatibility with WordPress 7.2
+* Tweak - Tested for compatibility with WooCommerce 11.4
 
 = 2.5.2 - 2026/12/10 =
 * Fix - WordPress 7.2: the a3 menu icon in the admin sidebar now lines up with its label instead of sitting too high
